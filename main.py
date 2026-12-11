@@ -32,7 +32,11 @@ def main():
     total = 0
     taken = 0
     need = n - 1
-    if len(data) < 17 * nums[1]:
+    if nums[1] < need:
+        # Fewer edges than a spanning tree needs: disconnected for sure,
+        # so skip the sort and the scan entirely.
+        pass
+    elif len(data) < 17 * nums[1]:
         us = nums[2::3]
         vs = nums[3::3]
         ws = nums[4::3]
